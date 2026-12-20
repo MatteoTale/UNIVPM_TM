@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+int main()
+{
+    
+int numero ; 
+int conta =0; 
+float somma =0 ; 
+float media;
+
+
+printf("Inserire una serie di numeri. \n") ;
+printf("Inserisci numero: ") ;
+    scanf ("%d", &numero) ;
+
+
+while ( numero != 0 ){
+
+somma = somma + numero ;
+
+conta = conta + 1 ;
+
+printf("Inserisci numero: ") ;
+    scanf ("%d", &numero);}
+
+media = somma/conta ;
+
+printf("\n") ;
+printf("Numeri inseriti %d, Somma %f, Media %f \n", conta, somma, media);
+
+return 0;
+}

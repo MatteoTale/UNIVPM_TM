@@ -1,0 +1,34 @@
+/*Scrivere una procedura C che prenda come argomento un vettore di numeri reali. 
+La serie ha lunghezza sconosciuta ed è terminata dal valore -1. Si assuma che il valore -1 non possa essere 
+presente nella serie se non per indicare la fine della serie stessa. Un valore è considerato anomalo se è maggiore del
+doppio di entrambi i due valori che lo precedono nella serie.
+Ad esempio la seguente serie presenta un valore anomalo, marcato in grassetto:
+0.2, 0.7, 0.5, 1.2, 0.1, 0.2, 0.6, 0.2, 0.6, -1
+La procedura dovrà individuare tutti i valori anomali della serie e stamparli a video*/
+
+
+#include <stdio.h>
+
+//Dichiarazione funzione: 3 punti
+void anomaly_detection_1(float serie[]) {
+ 
+    //Scansione di tutti gli elementi della serie a cominciare dal terzo: 4 punti
+    //Scorrimento indice: 1 punti
+    for (int i = 2; serie[i]!=-1; i++) 
+        {
+            //Controllo elemento anomalo: 5 punti
+            if (serie[i] > 2*serie[i-1] && serie[i] > 2*serie[i-2])
+            {
+                //print: 2 punti
+                printf("Anomalous: %f\n", serie[i]);
+            }
+
+        }
+}
+//Non richiesto
+int main()
+{
+ float serie[] = {0.2, 0.7, 0.5, 1.2, 0.1, 0.2, 0.6, 0.2, 0.6, -1 };
+ anomaly_detection_1(serie);
+ return 0;
+}

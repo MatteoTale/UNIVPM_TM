@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+typedef struct s_libro{
+
+    	char titolo [20];
+	char autore [20];
+	int pagine;
+
+}t_libro;
+
+int main(void){
+	
+    t_libro libro1;
+    t_libro libro2;
+    
+    strcpy(libro1.autore,"Matteo");
+    printf("\nTitolo: %s", libro1.autore);
+    
+    strcpy(libro1.titolo,"ABCDE");
+    printf("\nAutore: %s",libro1.titolo);
+    
+    libro1.pagine = 10;
+    printf("\nPagine: %d\n",libro1.pagine);
+    
+    return 0;
+}
+
+
+
+
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+struct t_libro{
+    char *autore;
+    char *titolo;
+    int pagine;
+};
+
+int main(){
+    struct t_libro libro2;
+    
+    libro2.autore="Eva";
+    libro2.titolo="FGHIJ";
+    libro2.pagine=30;
+    
+    	printf("Autore: %s\n", libro2.autore);
+    	printf("Titolo: %s\n", libro2.titolo);
+    	printf("Pagine: %d\n", libro2.pagine);
+    
+    return 0;
+}

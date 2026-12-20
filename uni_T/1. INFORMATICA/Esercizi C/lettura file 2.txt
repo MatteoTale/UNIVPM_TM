@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(){
+    
+//dichiarazione puntatore FILE
+FILE  *fp;
+
+//array di caratteri in grado di prendere il contenuto delle righe del file
+char riga_file[50];
+
+//apertura di file + modlità di apertura(r)
+    fp=fopen("esami.txt","r");
+
+if(fp==NULL)
+    {
+    printf("errore in fase di apertura\n");
+//necessario per permettere la lettura fino ALLA FINE del file
+    while(!feof(fp));
+        {
+    //per andare a leggere il contenuto si ricorre alla seguente funzione in modo da ottenere la stringa dal file
+        fgets(riga_file, 50, fp);    //stringa per il file, quantità di celle utilizzate, puntatore
+        printf("%s",riga_file);     //stampo la riga del file
+        }
+    }
+
+//chiusura file
+fclose(fp);
+
+return 0;
+}

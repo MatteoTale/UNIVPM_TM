@@ -1,0 +1,15 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int max (int x, int y )
+{
+return x>y ? x : y;
+}
+
+int main(){
+int z = 8;
+int m = max(2*z,13);
+
+printf("\n Max  %d \n", m);
+return 0;
+}

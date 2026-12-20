@@ -1,0 +1,18 @@
+#include <stdio.h>
+
+
+int main() 
+{
+
+int x=0;
+
+do {
+	printf ("Inserisci un numero compreso fra 10 e 50\n");
+		scanf("%d", &x);
+
+}
+
+while (x < 10 || x > 50);
+
+return 0;
+}

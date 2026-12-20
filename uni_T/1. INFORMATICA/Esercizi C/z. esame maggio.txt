@@ -1,0 +1,75 @@
+/*Scrivere un programma C che consenta all’utente di ricercare una parola attraverso l’uso di “wildcards”.
+Il particolare il programma dovrà:
+• Chiedere all’utente di inserire da tastiera una parola da cercare. La parola potrà contenere un numero arbitrario di asterischi. 
+ Gli asterischi fungeranno da caratteri jolly (wildcards)
+• Ricercare all’interno di un file denominato “list.txt”, in cui ogni riga contiene una stringa di lunghezzamassima 100 caratteri 
+ e senza spazi, tutte le parole che corrispondono a quella cercata (considerando che gli asterischi possono corrispondere 
+ a qualsiasi carattere), e stamparle a video.
+Ed esempio se il file list.txt ha il seguente contenuto:
+- engineering
+- machine
+- learning
+- programming
+- language
+Se l’utente inserisce la seguente stringa:
+l****ing
+il programma dovrà stampare:
+learning
+Se l’utente inserisce la seguente stringa:
+l*******
+il programma dovrà stampare:
+learning
+language
+E’ consentito l’uso delle seguenti funzioni di libreria:
+• strcpy(char* w1, char* w2) - copia il contenuto di w2 in w1.
+• strcmp(char* w1, char* w2) - ritorna 0 se w1 e w2 sono uguali (contengono gli stessi caratteri nel medesimo ordine).*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
+int main() {
+    
+ //Apertura file e controllo: 2 punti
+    FILE* fp;
+    fp = fopen("list.txt","r");
+        if (fp == NULL) 
+            {
+            printf("File not found!");
+            exit(1);
+            }
+            
+ //Lettura parola da cercare da tastiera: 2 punti
+ char search[20];
+    printf("inserisci la parola da cercare (* come jolly)\n");
+        scanf("%s", search);
+    printf("Alla ricerca di pattern: %s \n", search);
+
+ //Lettura righe del file: 3 punti
+char parola[20];
+    while ( fscanf(fp,"%s\n",parola) != EOF) 
+        {
+            //Sostituzione caratteri jolly: 7 punti
+            char patt[20];
+                strcpy(patt,parola);
+            int i = 0;
+            
+                while (search[i] != '\0') 
+                    {
+                    if (search[i] == '*') 
+                        {
+                            patt[i] = '*';
+                        }
+                        i++;
+                    }
+           //Stampa parole trovate: 2 punti
+            if (strcmp(patt,search)==0) 
+                {
+                    printf("Match: %s\n", parola);
+                }
+
+        }
+ fclose(fp);
+ return 0;
+}

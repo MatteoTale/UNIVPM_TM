@@ -1,0 +1,60 @@
+/*Si scriva una funzione C che, dati come parametri una matrice di interi M di dimensione 5x5 ed un intero K, restituisca
+il numero di matrici di dimensione KxK contenute in M e i cui valori sono uguali tra loro.
+Ad esempio se M è la seguente matrice:
+int m[5][5] = {  {1,1,1,1,1},
+                 {1,1,0,0,0},
+                 {3,3,3,2,2},
+                 {3,3,3,2,2},
+                 {3,3,3,0,0}  };
+e K = 3, la funzione dovrà restituire il valore 1,
+mentre se K = 2 la funzione dovrà restituire il valore 6.*/
+
+
+#include <stdio.h>
+
+//Dichiarazione funzione: 1 punto
+int E_Value_matrix(int M[5][5], int k) {
+    int res = 0;
+    //iterazione sulle celle fino a 5-n: 3 punti
+    for (int i=0; i<=5-k; i++) 
+        {
+            for (int j=0; j<=5-k; j++) 
+                {
+                    int found = 1;
+                    
+                        //iterazione sulla sotto-matrice K1 x K2: 5 punti
+                        for (int k1=0; k1<k; k1++) 
+                            {
+                                for (int k2=0; k2<k; k2++) 
+                                    {
+                                        //Controllo uguaglianza elementi: 2 punti
+                                        if (M[i+k1][j+k2] != M[i][j]) 
+                                            {
+                                                found = 0;
+                                            }
+                                    }
+                            }
+                        //Aggiornamento risultato: 2 punti
+                        if (found) res++;
+                }
+        }
+ //ritorno valore: 1 punto
+ return res;
+
+}
+
+
+//Non richiesto
+int main()
+{
+ int M[5][5] = {  {1,1,1,1,1},
+                  {1,1,0,0,0},
+                  {3,3,3,2,2},
+                  {3,3,3,2,2},
+                  {3,3,3,0,0}  };
+                            
+                            
+ printf("%d\n", E_Value_matrix(M,3));
+ printf("%d\n", E_Value_matrix(M,2));
+ return 0;
+}

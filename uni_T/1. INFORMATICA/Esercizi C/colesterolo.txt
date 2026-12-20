@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+int main()
+{
+
+int anni, colesterolo, giovane, altoCOL;
+
+printf("Inserire l'eta': ");
+	scanf("%d",&anni);
+
+printf("Inserire valore colesterolo: ");
+	scanf("%d",&colesterolo);
+
+giovane = (anni<=30);
+altoCOL = (colesterolo>240);
+
+if (!giovane && altoCOL)
+	printf("Incremento: 70 per cento\n");
+if (giovane && altoCOL)
+	printf("Incremento: 40 per cento\n");
+if (!giovane && !altoCOL)
+	printf("Incremento: 10 per cento\n");
+if (giovane && !altoCOL)
+	printf("Incremento: nessuno\n");
+
+
+return 0;
+}

@@ -1,0 +1,39 @@
+/*Si dichiari una struttura dati denominata punto2D che rappresenti le coordinate di un punto in un piano cartesiano.
+Si dichiari una struttura dati C denominata cerchio che rappresenti un cerchio attraverso le coordinate del suo centro
+(un punto2D) e la dimensione del suo raggio (un numero reale).
+Si scriva una funzione C che prenda come ingresso un punto2D ed un cerchio e restituisca il valore 1 se il punto è 
+contenuto nel cerchio, e il valore 0 altrimenti.
+Nota: la funzione per il calcolo della radice quadrata di un numero è sqrt(float val) della libreria <math.h>*/
+
+#include <stdio.h>
+#include <math.h>
+
+//Struttura punto: 3 punti
+struct punto2D {
+    float x;
+    float y;
+};
+
+//struttura cerchio: 3 punti
+struct cerchio {
+    struct punto2D centro;
+    float raggio;
+};
+
+//Dichiarazione e parametri funzione: 2 punti
+int contiene(struct cerchio c, struct punto2D p) {
+    float dx = p.x-c.centro.x;
+    float dy = p.y-c.centro.y;
+    //Calcolo della distanza tra punto e centro del cerchio: 3 punti
+    float distanza = sqrt( dx*dx + dy*dy );
+    //Controllo inclusione e ritorno valore corretto: 2 punti
+    if (distanza <= c.raggio) return 1;
+    return 0;
+}
+
+//Non richiesto
+int main() {
+struct cerchio c= {{0,0}, 10};
+struct punto2D p= {2,5};
+printf("%d\n",contiene(c, p));
+}

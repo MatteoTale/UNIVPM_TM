@@ -1,0 +1,58 @@
+#include <stdio.h>
+
+
+//Stampa del vettore: 3 punti
+void print_v(float v[], int len) 
+    {
+    for (int i=0; i<len; i++) 
+        {
+            printf("%.1f ", v[i]);
+        }
+        
+        printf("\n");
+    }
+/* Scrivere una funzione C che prende come parametri:
+- Un vettore di numeri reali v e la sua lunghezza len
+- Un intero f
+- Un vettore di numeri reali v_out
+La funzione dovrà memorizzare nel vettore v_out le medie di tutte le sequenze successive di f valori consecutivi di v.
+La funzione dovrà inoltre stampare a video il contenuto del vettore v_out.
+Per semplicità si assuma che la len sia un multiplo esatto di f e che il vettore v_out abbia una lunghezza pari o superiore a len / f.*/
+//Dichiarazione della funzione: 2 punti
+void downsample(float v[], int len, int f, float vout[]) {
+    
+    //Iterazione su tutte le sequenze di f elementi consecutivi: 4 punti
+    int i;
+    for (i=0; i<len; i=i+f) 
+        {
+ 
+    //Calcolo della media di ogni sequenza: 5 punti
+            float mean = 0;
+            int j;
+                for (j=i; j<len; j++) 
+                    {
+                        mean=mean+ v[j];
+                    }
+                mean = mean/(j-i);
+ //Memorizzazione della media nel vettore v_out: 2 punti
+                vout[i/f] = mean;
+        }      
+ //Stampa del vettore
+ print_v(vout, len/f);
+}
+
+
+//Non richiesto
+int main()
+{
+ int len = 9;
+ float v[] = {0.1, 0.2, 0.3, 0.3, 0.6, 0.6, 0.1, 0.2, 0.1};
+ int f = 3;
+ 
+ printf("Initial vector:");
+ print_v(v,len);
+ float v_out[10];
+ printf("Final vector:");
+ downsample(v, len, f, v_out);
+ return 0;
+}

@@ -1,0 +1,47 @@
+/*Si consideri esistente e già implementata la seguente funzione:
+int search (char[100] word, char[100] suggested_word);
+che ritorna il valore 1 se word è una parola esistente e il valore 0 se word non esiste. Inoltre, se word non esiste, la funzione memorizza in 
+suggested_word la parola più simile a word.
+Si definisca una funzione C che prenda come parametro la parola da cercare e, invocando opportunamente la funzione
+search sopra descritta:
+• scriva a video “parola vuota!” e ritorni il valore -1, evitando di invocare la funzione search, se la parola non contiene
+caratteri.
+• scriva a video “parola trovata” e restituisca il valore 1, se la parola esiste;
+• scriva a video la parola più simile a quella cercata e restituisca il valore 0, se la parola non esiste;
+*/
+
+//Dichiarazione funzione: 2 punti
+int suggest_simple(char* word) {
+    //Controllo parola vuota: 1 punto
+    if (word[0]=='\0') 
+        {
+            printf("parola vuota!\n");
+            //Ritorno valore corretto: 1 punto
+            return -1;
+        }
+        
+//Inizializzazione variabile: 1 punto
+char sim[100] = "";
+//Invocazione funzione search: 3 punti
+int result = search(word, sim);
+//controllo risultato della funzione search: 1 punto
+if (result == 0) 
+    {
+        //Scrittua a video messaggio corretto: 2 punti
+        printf("parola non trovata\n");
+        
+        if (strlen(sim)!=0) 
+            {
+                printf("Indendevi %s ?\n", sim);
+            }
+        //Ritorno valore corretto: 1 punto
+        return 0;
+    }
+    else 
+        {
+            //Scrittura a video: 1 punto
+            printf("parola trovata\n");
+            //Ritorno valore corretto: 1 punto
+            return 1;
+        }
+}

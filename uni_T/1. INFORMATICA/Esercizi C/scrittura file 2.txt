@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+main(){
+    
+float altezza=1.70;
+char Nome[10]="Matteo";
+
+//dichiarazione puntatore FILE
+FILE  *fp;
+
+//creazione o apertura di file + modlità di apertura
+fp = fopen("file_di_prova.txt","w");                     /* in caso nn si volesse sovrascrivere l'intero file quando si esegue una 
+                                                                        nuova compilazione ma soloaggiungere testo in più si mette a+ al posto di w*/
+
+if(fp)
+    {
+    printf("apertura effettutata\n\n");\\
+    
+//scrittura del file
+    fprintf(fp,"Nome: %s \t Altezza: %.2f", Nome, altezza);
+    
+    printf("scrittura effettuata:  \n\n");
+    }
+    else
+        {
+            printf("errore in fase di apertura\n");
+        }
+        
+//chiusura file
+fclose(fp);
+}

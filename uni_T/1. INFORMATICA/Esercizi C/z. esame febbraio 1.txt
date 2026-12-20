@@ -1,0 +1,48 @@
+/*Scrivere una funzione C ricorsiva che calcola, dati due numeri interi x ed e, la potenza xe (x elevato alla e)
+Scrivere inoltre la versione iterativa della funzione.*/
+
+
+#include <stdio.h>                                          		//Versione ricorsiva
+
+//Dichiarazione funzione: 1 punto
+int pot_rec(int x, int e){
+    //condizione: 2 punti
+    if (e > 0) 
+        {
+            //chiamata ricorsiva: 3 punti
+            return x*pot_rec(x,e-1);
+        } 
+        else 
+            {
+                //ritorno valore (caso banale): 2 punti
+                return 1;
+            }
+}
+
+
+                                                              	      //Versione iterativa
+//Dichiarazione funzione: 1 punto
+int pot_iter(int x, int e){
+    //Inizializzazione risultato: 1 punto
+    int r_esp_x = x;
+    //Caso particolare: 2 punti
+    if (e==0) return 1;
+    else{
+    //moltiplicazioni successive: 3 punti
+    for (int i = 1; i <e; i++) 
+        {
+            r_esp_x = r_esp_x*x;
+        }
+ //restituzione risultato: 1 punto
+ return r_esp_x;
+        }
+    }
+
+
+//Non richiesto
+int main()
+{
+ printf("%d\n", pot_rec(3,4));
+ printf("%d\n", pot_iter(2,5));
+ return 0;
+}

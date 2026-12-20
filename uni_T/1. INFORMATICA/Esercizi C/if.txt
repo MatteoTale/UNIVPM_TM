@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+int main()  {
+    
+    float x,y;
+    
+    printf("inserire il valore di x\n ");
+        scanf("%f",&x);
+
+    printf("inserire il valore di y\n ");
+        scanf("%f",&y);
+        
+        if (x<y)
+            printf("%0.2f e' minore di %0.2f",x,y);
+            else
+                printf("%0.2f e' maggiore di %0.2f\n",x,y);
+
+return 0;
+}

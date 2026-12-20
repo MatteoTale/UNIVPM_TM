@@ -1,0 +1,48 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+
+//Struttura (per il ritorno di due valori distinti)
+//Alternativa: passaggio per puntatore
+struct pointers {
+                    float * ps;
+                    float * pm;
+};
+//Dichiarazione funzione
+struct pointers findSumMean(float * v1, int len1, float * v2, int len2) {
+
+            struct pointers result = {NULL, NULL};
+
+            float sum = 0;
+            float mean = 0;
+            int i ;
+
+//Calcolo somma
+            for (i = 0; i<len1; i++) {
+                    sum = sum + v1[i];
+            }
+//Calcolo media
+            mean = sum/len1;
+//Ricerca nel vettore V2
+            for (i = 0; i<len2; i++) {
+                    if (v2[i]==sum) {
+//Estrazione puntatore somma
+                                result.ps = &v2[i];
+                    }
+                    if (v2[i]==mean) {
+//Estrazione puntatore media
+                                result.pm = &v2[i];
+                    }
+            }
+//Restituzione risultato
+            return result;
+}
+
+int main() {
+        float v1[4] = {1,2,3,4};
+        int len1 = 4;
+        float v2[4] = {5,34,10,2.5};
+        int len2 = 4;
+                struct pointers p = findSumMean(v1, len1, v2, len2);
+                        printf("%f %f\n", *(p.pm), *(p.ps));
+}

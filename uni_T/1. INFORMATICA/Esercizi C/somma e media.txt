@@ -1,0 +1,37 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+int main(void)  {
+
+int i;  //contatore
+int N; //numero di valori inseriti
+float numero; //valore numerico
+float somma = 0, media =0;  //valore di somma e media
+
+printf("numero di valori che si vogliono inserire: \n");
+    scanf("%d", &N);
+    
+while(N<=0)
+    {
+    printf("VALORE ERRATO\n");
+        
+    printf("numero di valori che si vogliono inserire: \n");
+        scanf("%d", &N);
+    }
+
+
+for(i=0; i<N; i++)
+    {
+        printf("Nuovo valore:  \n");
+        scanf("%f", &numero);
+    
+    somma=somma+numero;
+    }
+    
+media=somma/N;
+
+printf("Somma: %.2f", somma);
+printf("Media: %.2f", media);
+return 0;
+}

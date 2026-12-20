@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(){
+    
+    FILE  *fp;
+    
+    char vettore_caratteri[20];
+        
+        fp = fopen("prova.txt","r");
+                if(fp==NULL)
+                {
+                    printf("ERRORE in fase di apertura");
+                }
+    
+        while(!feof(fp))
+        {
+            fgets(vettore_caratteri, 20, fp);
+                printf("%s",vettore_caratteri);
+        }
+    
+    fclose(fp);
+    
+    return 0;
+}
+    

@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+main(){//verifica triangolo per a ≤ b ≤ c
+
+float a, b, c;
+char ris;
+
+printf("inserire il valore del lato A: \n");
+scanf("%f", &a);
+
+printf("inserire il valore del lato B: \n");
+scanf("%f", &b);
+
+printf("inserire il valore del lato C: \n");
+scanf("%f" ,&c);
+
+ris = (a+b)<=c ? 'n' : 
+(a==b) && (b==c) ? 'e' : 
+(a==b) || (b==c) || (c==a) ? 'i' : 
+'s'; 
+
+printf("%c", ris);
+} 
+
+
+OPPURE
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+main(){//verifica triangolo per a ≤ b ≤ c
+
+float a, b, c;
+char ris;
+
+char triangolo, isoscele, scaleno, equilatero; 
+printf("inserire il valore del lato A: \n");
+scanf("%f", &a);
+
+printf("inserire il valore del lato B: \n");
+scanf("%f", &b);
+
+printf("inserire il valore del lato C: \n");
+scanf("%f" ,&c);
+
+ris = (a+b)<=c ? printf("non triangolo") : 
+(a==b) && (b==c) ? printf ("triangolo equilatero") : 
+(a==b) || (b==c) || (c==a) ? printf("triangolo isoscele") : 
+printf("triangolo scaleno"); 
+
+printf("%c", ris);
+}

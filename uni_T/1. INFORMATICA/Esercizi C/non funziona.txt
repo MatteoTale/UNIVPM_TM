@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define DIM 30
+
+typedef struct {
+    char cognome[30], nome[30], sesso;
+    int anno;
+}persona;
+
+int main(){;
+    
+    int v[DIM];
+    int k=0;
+
+FILE *fp;
+
+fp = fopen("persone","w");                    
+
+if(fp==NULL)
+    {
+        perror("ERRORE\n");
+        exit(0);
+    }
+
+    while(!feof(fp))
+    {
+        fscanf(f,"%s%s%s%d\n", v[k].cognome, v[k].nome, v[k].sesso, &v[k].anno )
+    }
+fclose(fp);
+
+return 0;
+
+
+
+
+
+
+#define DIM 30
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+char cognome[31], nome[31], sesso[2]; int anno;
+} persona;
+
+main() {
+
+    persona v[DIM]; 
+    int k=0;
+
+        FILE* f;
+            if ((f=fopen("people.txt", "r"))==NULL) 
+                {
+                    perror("Il file non esiste!"); exit(1);
+                }
+
+            while(fscanf(f,"%s%s%s%d\n", v[k].cognome,
+v[k].nome, v[k].sesso, &v[k].anno ) != EOF)
+k++;
+}

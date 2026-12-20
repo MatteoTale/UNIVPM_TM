@@ -1,0 +1,44 @@
+Switch (mese){
+case 1: giorni = 31; break;
+case 2: if (bisestile) giorni = 29;
+else giorni = 28;
+break;
+case 3: giorni = 31; break;
+case 4: giorni = 30; break;
+case 5: giorni = 31; break;
+… //tutti i restanti mesi
+case 12: giorni = 31; break;
+
+//12 break
+
+
+oppure
+
+Switch (mese){
+case 2: if (bisestile) giorni = 29;
+else giorni = 28;
+break;
+case 4:
+case 6:
+case 9:
+case 11: giorni = 30; break;
+case 1:
+… //tutti i restanti mesi
+case 12: giorni = 31; break;
+
+//solo 3 break
+
+
+oppure
+
+Switch (mese){
+case 2: if (bisestile) giorni = 29;
+else giorni = 28;
+break;
+case 4:
+case 6:
+case 9:
+case 11: giorni = 30; break;
+default: giorni = 31;
+} //introdotto il default: due soli break !!!
+

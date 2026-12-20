@@ -1,0 +1,56 @@
+/*Si scriva una funzione C, denominata search, che prenda come parametri il nome di un file di testo ed una stringa S.
+La funzione dovrà restituire il numero di righe del file che contengono la stringa S.
+Si assuma che il file contenga esattamente 100 caratteri per riga seguiti dal carattere di “a capo” (n).
+Ad esempio se il file “test.txt” ha il seguente contenuto
+L'Università Politecnica delle Marche (conosciutaanche come Università degli Studi di Ancona) è un
+istituto universitario italiano che ha sede nella città di Ancona, fondato nel 1969 con il nome di Libera Università di Ancona.
+La seguente invocazione della funzione
+search(“test.txt”, “Ancona”);
+dovrà restituire il valore 3.
+Mentre la seguente invocazione
+search(“test.txt”, “Marche”);
+dovrà restituire il valore 1.*/
+
+#include <stdio.h>
+#include <stdlib.h>
+//Dichiarazione funzione: 2 punti
+int search(char* file_name, char* s) {
+
+ //Apertura file e controllo: 2 punti
+ FILE* f = fopen(file_name, "r");
+    if (f == NULL) exit(1);
+
+    int nlines = 0;
+    char line[100];
+    int j = 0;
+        //Scansione righe del file: 3 punti
+        while (fscanf(f, "%100c\n", line) != EOF) 
+            {
+                //Ricerca della stringa nella riga: 7 punti
+                for (int i = 0; i<100; i++) 
+                    {
+                        while (line[i] == s[j] && s[j]!='\0') 
+                            {
+                                i++;
+                                j++;
+                            }
+                                if (s[j]=='\0') 
+                                    {
+                                        nlines++;
+                                        j = 0;
+                                        break;
+                                    } 
+                           
+                    }
+            }
+ //Ritorno risultato: 1 punto
+ return nlines;
+
+}
+//Non richiesto
+int main()
+{
+ printf("%d\n", search("test.txt", "Marche"));
+ printf("%d\n", search("test.txt", "Ancona"));
+ return 0;
+}

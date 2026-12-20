@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+main(){
+
+FILE  *fp;
+
+fp = fopen("file_di_prova.txt","w");                    
+
+if(fp==NULL)
+    {
+        printf("ERRORE");
+    }
+        else
+            {
+                fprintf(fp,"stasera birreria");
+            }
+        
+
+fclose(fp);
+}

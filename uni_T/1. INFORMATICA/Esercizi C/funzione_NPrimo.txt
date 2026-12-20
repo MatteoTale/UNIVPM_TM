@@ -1,0 +1,24 @@
+#include <math.h>
+#include <stdio.h>
+
+
+int numero_Primo(int n) {
+int max,i;
+if (n>=1 && n<=3) return 1; //1,2,3
+if (n%2==0) return 0; //numeri pari
+max = sqrt(n);
+for(i=3; i<=max; i+=2)
+if (n%i==0) return 0;
+return 1;
+}
+ 
+int main() {
+   
+int n; 
+printf("numero: \n");
+scanf("%d", &n);
+
+
+ printf("%d",numero_Primo(n));
+
+}
